@@ -1,0 +1,3 @@
+[submodule "external/pdebench"]
+	path = external/pdebench
+	url = https://github.com/pdebench/PDEBench
