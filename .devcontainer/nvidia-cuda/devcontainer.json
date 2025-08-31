@@ -1,0 +1,63 @@
+{
+    "name": "PDEBench NVIDIA CUDA Development",
+    "build": {
+        "dockerfile": "./Dockerfile",
+        "args": {
+            "BACKEND": "cuda"
+        },
+        "options": [
+            "--memory=16g"
+        ]
+    },
+    "runArgs": [
+        "--gpus=all",
+        "--env",
+        "DISPLAY",
+        "--ulimit=stack=-1:-1",
+        "--memory=16g"
+    ],
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.shell.linux": "/bin/bash",
+                "C_Cpp.clang_format_style": "file",
+                "C_Cpp.default.cppStandard": "c++20",
+                "C_Cpp.clang_format_fallbackStyle": "Google",
+                "C_Cpp.codeAnalysis.clangTidy.enabled": true,
+                "C_Cpp.codeAnalysis.clangTidy.useBuildPath": true,
+                "C_Cpp.codeAnalysis.clangTidy.buildPath": "${workspaceFolder}/build/release",
+                "clangd.arguments": [
+                    "--compile-commands-dir=/workspace/build/release"
+                ],
+                "editor.formatOnSave": true,
+                "editor.formatOnSaveMode": "modifications",
+                "[cpp]": {
+                    "editor.defaultFormatter": "xaver.clang-format"
+                },
+                "[python]": {
+                    "editor.defaultFormatter": "charliermarsh.ruff",
+                    "editor.formatOnSave": true
+                },
+                "[fortran]": {
+                    "editor.defaultFormatter": "Gimly81.fortran",
+                    "editor.formatOnSave": true
+                },
+                "fortran.formatting.formatter": "fprettify",
+                "fortran.linter.compiler": "gfortran",
+                "fortran.linter.extraArgs": [],
+                "fortran.linter.modOutput": "",
+                "fortran.linter.includePaths": []
+            },
+            "extensions": [
+                "xaver.clang-format",
+                "charliermarsh.ruff",
+                "fortran-lang.linter-gfortran",
+                "ms-vscode.cmake-tools",
+                "ms-vscode.cpptools",
+                "ms-vscode.cpptools-extension-pack"
+            ]
+        }
+    }
+}

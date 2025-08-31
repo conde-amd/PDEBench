@@ -1,0 +1,41 @@
+{
+    "name": "PDEBench Development",
+    "dockerComposeFile": [],
+    "service": "",
+    "workspaceFolder": "/workspace",
+    "shutdownAction": "stopCompose",
+    
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "terminal.integrated.shell.linux": "/bin/bash"
+            },
+            "extensions": [
+                "ms-vscode.vscode-json"
+            ]
+        }
+    },
+
+    // To use AMD ROCm development environment, use:
+    // Command Palette (Ctrl+Shift+P) -> "Dev Containers: Reopen in Container"
+    // Then select: .devcontainer/amd-rocm/devcontainer.json
+    
+    // To use NVIDIA CUDA development environment, use:
+    // Command Palette (Ctrl+Shift+P) -> "Dev Containers: Reopen in Container" 
+    // Then select: .devcontainer/nvidia-cuda/devcontainer.json
+    
+    // Default configuration points to AMD ROCm
+    "build": {
+        "dockerfile": "./amd-rocm/Dockerfile",
+        "context": "./amd-rocm"
+    },
+    "runArgs": [
+        "--device=/dev/kfd",
+        "--device=/dev/dri", 
+        "--group-add=video",
+        "--env",
+        "DISPLAY",
+        "--ulimit=stack=-1:-1",
+        "--memory=16g"
+    ]
+}
