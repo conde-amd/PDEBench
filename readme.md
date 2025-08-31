@@ -77,13 +77,67 @@ Core scientific computing stack:
 - **Hydra** for configuration management
 - **H5PY, Pandas** for data handling
 
+## Benchmark Execution
+
+### Docker-based Benchmarking (Recommended)
+
+Build the appropriate Docker image:
+```bash
+# For AMD ROCm
+docker build -t pdebench-rocm .devcontainer/amd-rocm/
+
+# For NVIDIA CUDA  
+docker build -t pdebench-cuda .devcontainer/nvidia-cuda/
+```
+
+Configure and run benchmarks:
+```bash
+# Set basic configuration
+export PDEBENCH_DATADIR=/data/pdebench
+export PDEBENCH_LOGDIR=/data/pdebench/results
+export PDEBENCH_MODEL=fno
+export PDEBENCH_PROBLEM=darcy
+export GPU_PLATFORM=rocm  # or "cuda"
+
+# Run single experiment
+./run_with_docker.sh
+
+# Run multiple experiments
+export NEXP=5
+./run_with_docker.sh
+```
+
+### Available Models and Problems
+
+**Models:**
+- `fno` - Fourier Neural Operator
+- `unet` - U-Net architecture
+- `pinn` - Physics-Informed Neural Networks
+- `forward` - General forward problem solver
+- `inverse` - General inverse problem solver
+
+**Problems:**
+- `darcy` - Darcy Flow
+- `navier_stokes` - Navier-Stokes equations
+- `burgers` - Burgers equation
+- `shallow_water` - Shallow water equations
+- `wave` - Wave equation
+- `heat` - Heat transfer
+
+### Configuration Examples
+
+View all configuration options:
+```bash
+./scripts/config_examples.sh
+```
+
 ## Getting Started
 
 1. **Choose your GPU platform** (AMD ROCm or NVIDIA CUDA)
-2. **Open the appropriate devcontainer** in VS Code
-3. **Access PDEBench datasets** from the submodule in `external/pdebench/`
-4. **Run benchmarks** using the provided scripts and configurations
-5. **Develop new models** following the PDEBench framework
+2. **Build the Docker image** for your platform
+3. **Configure environment variables** for your benchmark
+4. **Run benchmarks** using `./run_with_docker.sh`
+5. **View results** in the specified log directory
 
 ## Links
 
