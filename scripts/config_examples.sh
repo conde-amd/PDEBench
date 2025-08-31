@@ -1,0 +1,97 @@
+#!/bin/bash
+
+# PDEBench Configuration Examples
+# Example configurations for running benchmarks with different setups
+
+echo "=== PDEBench Configuration Examples ==="
+echo ""
+
+echo "# Basic AMD ROCm Configuration"
+echo "export PDEBENCH_DATADIR=/data/pdebench"
+echo "export PDEBENCH_LOGDIR=/data/pdebench/results"
+echo "export PDEBENCH_CONT=pdebench-rocm"
+echo "export GPU_PLATFORM=rocm"
+echo "export NEXP=1"
+echo ""
+
+echo "# NVIDIA CUDA Configuration"
+echo "export PDEBENCH_DATADIR=/data/pdebench"
+echo "export PDEBENCH_LOGDIR=/data/pdebench/results"
+echo "export PDEBENCH_CONT=pdebench-cuda"
+echo "export GPU_PLATFORM=cuda"
+echo "export NEXP=1"
+echo ""
+
+echo "# FNO Model on Darcy Flow Problem"
+echo "export PDEBENCH_MODEL=fno"
+echo "export PDEBENCH_PROBLEM=darcy"
+echo ""
+
+echo "# U-Net Model on Shallow Water Problem"
+echo "export PDEBENCH_MODEL=unet"
+echo "export PDEBENCH_PROBLEM=shallow_water"
+echo ""
+
+echo "# PINN Model on Burgers Equation"
+echo "export PDEBENCH_MODEL=pinn"
+echo "export PDEBENCH_PROBLEM=burgers"
+echo ""
+
+echo "# Multiple Experiments with Cache Clearing"
+echo "export NEXP=5"
+echo "export CLEAR_CACHES=1"
+echo ""
+
+echo "# Example Usage Commands:"
+echo "# Single experiment:"
+echo "./run_with_docker.sh"
+echo ""
+
+echo "# Multiple experiments:"
+echo "export NEXP=10"
+echo "./run_with_docker.sh"
+echo ""
+
+echo "# Different model/problem combination:"
+echo "export PDEBENCH_MODEL=fno"
+echo "export PDEBENCH_PROBLEM=navier_stokes"
+echo "./run_with_docker.sh"
+echo ""
+
+echo "# Build Docker images first:"
+echo "# For AMD ROCm:"
+echo "docker build -t pdebench-rocm .devcontainer/amd-rocm/"
+echo ""
+echo "# For NVIDIA CUDA:"
+echo "docker build -t pdebench-cuda .devcontainer/nvidia-cuda/"
+echo ""
+
+echo "=== Available Models ==="
+echo "- fno         (Fourier Neural Operator)"
+echo "- unet        (U-Net)"
+echo "- pinn        (Physics-Informed Neural Networks)"
+echo "- forward     (General forward problem solver)"
+echo "- inverse     (General inverse problem solver)"
+echo ""
+
+echo "=== Available Problems ==="
+echo "- darcy       (Darcy Flow)"
+echo "- navier_stokes (Navier-Stokes)"
+echo "- burgers     (Burgers Equation)"
+echo "- shallow_water (Shallow Water)"
+echo "- wave        (Wave Equation)"
+echo "- heat        (Heat Transfer)"
+echo "- advection   (Advection)"
+echo "- and more... (see PDEBench documentation)"
+echo ""
+
+echo "=== Environment Variables ==="
+echo "PDEBENCH_DATADIR    - Path to dataset directory"
+echo "PDEBENCH_LOGDIR     - Path to results/log directory"
+echo "PDEBENCH_CONT       - Docker container name"
+echo "PDEBENCH_MODEL      - Model type (fno, unet, pinn, forward, inverse)"
+echo "PDEBENCH_PROBLEM    - PDE problem type"
+echo "GPU_PLATFORM        - GPU platform (rocm, cuda)"
+echo "NEXP                - Number of experiments to run"
+echo "CLEAR_CACHES        - Clear system caches between runs (0/1)"
+echo ""
