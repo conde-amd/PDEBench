@@ -85,6 +85,7 @@ apply_patch() {
 # List of patches to apply
 PATCHES=(
     "$SCRIPT_DIR/unet-device-fix.patch"
+    "$SCRIPT_DIR/pinn-seed-fix.patch"
 )
 
 # Track results

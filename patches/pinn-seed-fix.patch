@@ -1,0 +1,9 @@
+diff --git a/pdebench/models/config/args/config_pinn_pde1d.yaml b/pdebench/models/config/args/config_pinn_pde1d.yaml
+index b76d3cc..81ea704 100644
+--- a/pdebench/models/config/args/config_pinn_pde1d.yaml
++++ b/pdebench/models/config/args/config_pinn_pde1d.yaml
+@@ -13,3 +13,4 @@ period: 5000
+ val_time: 2.0
+ val_batch_idx: 10
+ aux_params: [0.1]
++seed: "0000"
