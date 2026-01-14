@@ -27,6 +27,7 @@ DATASETS=("1D_Burgers_Sols_Nu0.001.hdf5" "1D_Burgers_Sols_Nu0.01.hdf5" "1D_Burge
 
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 cd "$MODELS_DIR"
 
 for dataset in "${DATASETS[@]}"; do
@@ -38,10 +39,11 @@ for dataset in "${DATASETS[@]}"; do
     output_dir="$RESULTS_DIR/1D/Burgers/FNO/$param"
     mkdir -p "$output_dir"
 
-    python3 train_models_forward.py \
+    python3 -u train_models_forward.py \
         +args=config_Bgs.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='FNO' \
+        ++args.data_path="$DATA_DIR/1D/Burgers/Train" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=50 \
