@@ -67,6 +67,7 @@ for dataset in "${!DATASETS[@]}"; do
     python3 train_models_forward.py \
         +args=config_pinn_pde1d.yaml \
         ++args.filename="$dataset" \
+        ++args.data_path="$DATA_DIR/1D/Advection/Train" \
         ++args.aux_params="$aux_params" \
         2>&1 | tee "$output_dir/training.log"
 

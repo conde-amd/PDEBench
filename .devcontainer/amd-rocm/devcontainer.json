@@ -6,7 +6,7 @@
         "BACKEND": "rocm"
     },
     "options": [
-        "--memory=16g"
+        "--memory=64g"
     ]
     },
     "runArgs": [
@@ -16,7 +16,7 @@
         "--env",
         "DISPLAY",
         "--ulimit=stack=-1:-1",
-    "--memory=16g"
+    "--memory=64g"
 ],
     "workspaceFolder": "/workspace",
     "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",

@@ -48,6 +48,7 @@ DATASETS=(
 # Set up environment
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 
 cd "$MODELS_DIR"
 
@@ -62,11 +63,12 @@ for dataset in "${DATASETS[@]}"; do
     output_dir="$RESULTS_DIR/1D/Advection/FNO/$param"
     mkdir -p "$output_dir"
 
-    # Run training
-    python3 train_models_forward.py \
+    # Run training (unbuffered output with -u)
+    python3 -u train_models_forward.py \
         +args=config_Adv.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='FNO' \
+        ++args.data_path="$DATA_DIR/1D/Advection/Train" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=50 \
