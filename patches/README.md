@@ -32,6 +32,15 @@ This directory contains patches to fix bugs in the upstream PDEBench repository
    - Fix: `root_path = (Path(saved_folder) / filename)` - proper path joining
    - Error: `FileNotFoundError` with malformed path like `/path/to/Train1D_file.hdf5`
 
+### pinn-seed-fix.patch
+
+**Fixes missing seed parameter in PINN 1D config:**
+
+1. **Missing seed in config_pinn_pde1d.yaml**
+   - Bug: Config file missing `seed` parameter required by training script
+   - Fix: Add `seed: "0000"` to match other PINN configs
+   - Error: `ConfigAttributeError: Key 'seed' is not in struct`
+
 ## Applying Patches in Container
 
 The patches need to be applied inside the container where PDEBench runs:
@@ -51,4 +60,3 @@ Or add to your container startup script.
 
 - These patches should be submitted upstream to PDEBench
 - The FNO model works correctly without patches
-- PINN training has not been tested with these specific issues
