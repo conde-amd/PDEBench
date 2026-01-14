@@ -1,0 +1,22 @@
+--- a/pdebench/models/unet/train.py
++++ b/pdebench/models/unet/train.py
+@@ -236,7 +236,7 @@ def run_training(
+
+                 if training_type in ["autoregressive"]:
+                     # Initialize the prediction tensor
+-                    pred = yy[..., :initial_step, :]
++                    pred = yy_tensor[..., :initial_step, :]
+
+                     # Extract shape of the input tensor for reshaping (i.e. stacking the
+                     # time and channels dimension together)
+--- a/pdebench/models/unet/utils.py
++++ b/pdebench/models/unet/utils.py
+@@ -181,7 +181,7 @@ class UNetDatasetSingle(Dataset):
+         """
+
+         # Define path to files
+-        root_path = Path(saved_folder + filename).resolve()
++        root_path = (Path(saved_folder) / filename).resolve()
+         assert filename[-2:] != "h5", "HDF5 data is assumed!!"
+
+         with h5py.File(root_path, "r") as f:
