@@ -67,7 +67,7 @@ for dataset in "${DATASETS[@]}"; do
         +args=config_Adv.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='Unet' \
-        ++args.data_path="$DATA_DIR/1D/Advection/Train" \
+        ++args.data_path="$DATA_DIR/1D/Advection/Train/" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=50 \

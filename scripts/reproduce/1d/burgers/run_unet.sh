@@ -43,7 +43,7 @@ for dataset in "${DATASETS[@]}"; do
         +args=config_Bgs.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='Unet' \
-        ++args.data_path="$DATA_DIR/1D/Burgers/Train" \
+        ++args.data_path="$DATA_DIR/1D/Burgers/Train/" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=50 \
