@@ -47,7 +47,7 @@ for dataset in "${!DATASETS[@]}"; do
     python3 -u train_models_forward.py \
         +args=config_pinn_pde1d.yaml \
         ++args.filename="$dataset" \
-        ++args.data_path="$DATA_DIR/1D/Burgers/Train" \
+        ++args.root_path="$DATA_DIR/1D/Burgers/Train" \
         ++args.aux_params="$aux_params" \
         2>&1 | tee "$output_dir/training.log"
     echo ""
