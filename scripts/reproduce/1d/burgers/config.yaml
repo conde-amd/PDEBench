@@ -1,0 +1,49 @@
+# 1D Burgers - Problem-specific configuration
+
+problem:
+  name: "1D Burgers"
+  dimension: "1D"
+  pde_type: "burgers"
+  pdebench_config: "config_Bgs.yaml"
+
+# Datasets to use (Nu values)
+datasets:
+  - filename: "1D_Burgers_Sols_Nu0.001.hdf5"
+    params: {nu: 0.001}
+  - filename: "1D_Burgers_Sols_Nu0.01.hdf5"
+    params: {nu: 0.01}
+  - filename: "1D_Burgers_Sols_Nu0.1.hdf5"
+    params: {nu: 0.1}
+  - filename: "1D_Burgers_Sols_Nu1.0.hdf5"
+    params: {nu: 1.0}
+
+# Problem-specific hyperparameters
+training:
+  epochs: 500
+  batch_size: 50
+  t_train: 200
+  initial_step: 10
+  reduced_resolution: 4
+  reduced_resolution_t: 5
+
+# Model-specific settings
+models:
+  FNO:
+    num_channels: 1
+    modes: 12
+    width: 20
+  Unet:
+    in_channels: 1
+    out_channels: 1
+    ar_mode: true
+    pushforward: true
+    unroll_step: 20
+  PINN:
+    enabled: true
+
+# PINN auxiliary parameters (matched to dataset Nu values)
+pinn_params:
+  "1D_Burgers_Sols_Nu0.001.hdf5": [0.001]
+  "1D_Burgers_Sols_Nu0.01.hdf5": [0.01]
+  "1D_Burgers_Sols_Nu0.1.hdf5": [0.1]
+  "1D_Burgers_Sols_Nu1.0.hdf5": [1.0]

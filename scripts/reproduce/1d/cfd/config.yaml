@@ -1,0 +1,29 @@
+# 1D CFD Configuration
+# Compressible Navier-Stokes equations
+
+problem:
+  name: "1D_CFD"
+  dimension: 1
+  description: "1D Compressible Fluid Dynamics (Navier-Stokes)"
+
+datasets:
+  # Random initial conditions
+  rand:
+    train: "1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"
+    test: "1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Test.hdf5"
+  # Sod shock tube
+  sod:
+    train: "1D_CFD_Shock_Eta0.1_Zeta0.1_periodic_Train.hdf5"
+    test: "1D_CFD_Shock_Eta0.1_Zeta0.1_periodic_Test.hdf5"
+
+models:
+  fno:
+    modes: 16
+    width: 64
+    epochs: 500
+    batch_size: 20
+  unet:
+    in_channels: 3
+    out_channels: 3
+    epochs: 500
+    batch_size: 20

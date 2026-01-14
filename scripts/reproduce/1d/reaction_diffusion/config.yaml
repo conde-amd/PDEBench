@@ -1,0 +1,46 @@
+# 1D Reaction-Diffusion - Problem-specific configuration
+
+problem:
+  name: "1D Reaction-Diffusion"
+  dimension: "1D"
+  pde_type: "reaction_diffusion"
+  pdebench_config: "config_ReacDiff.yaml"
+
+datasets:
+  - filename: "ReacDiff_Nu0.5_Rho1.0.hdf5"
+    params: {nu: 0.5, rho: 1.0}
+  - filename: "ReacDiff_Nu0.5_Rho10.0.hdf5"
+    params: {nu: 0.5, rho: 10.0}
+  - filename: "ReacDiff_Nu2.0_Rho1.0.hdf5"
+    params: {nu: 2.0, rho: 1.0}
+  - filename: "ReacDiff_Nu2.0_Rho10.0.hdf5"
+    params: {nu: 2.0, rho: 10.0}
+
+training:
+  epochs: 500
+  batch_size: 50
+  t_train: 200
+  initial_step: 10
+  reduced_resolution: 4
+  reduced_resolution_t: 5
+
+models:
+  FNO:
+    num_channels: 1
+    modes: 12
+    width: 20
+  Unet:
+    in_channels: 1
+    out_channels: 1
+    ar_mode: true
+    pushforward: true
+    unroll_step: 20
+  PINN:
+    enabled: true
+    val_time: 0.5
+
+pinn_params:
+  "ReacDiff_Nu0.5_Rho1.0.hdf5": "[0.5,1.]"
+  "ReacDiff_Nu0.5_Rho10.0.hdf5": "[0.5,10.]"
+  "ReacDiff_Nu2.0_Rho1.0.hdf5": "[2.,1.]"
+  "ReacDiff_Nu2.0_Rho10.0.hdf5": "[2.,10.]"

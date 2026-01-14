@@ -1,0 +1,46 @@
+# PDEBench Reproducibility - Base Configuration
+# Default hyperparameters matching the paper
+
+# Training settings
+training:
+  epochs: 500
+  batch_size: 50
+  learning_rate: 0.001
+  scheduler_step: 100
+  scheduler_gamma: 0.5
+  num_workers: 2
+
+# FNO-specific settings
+fno:
+  modes: 12
+  width: 20
+
+# U-Net-specific settings
+unet:
+  ar_mode: true          # Autoregressive mode
+  pushforward: true      # Pushforward training
+  unroll_step: 20        # Unroll steps for pushforward
+
+# PINN-specific settings
+pinn:
+  iterations: 10000
+  learning_rate: 0.001
+
+# Data settings
+data:
+  initial_step: 10       # Number of initial time steps given to model
+  t_train: 200           # Maximum training time steps (1D)
+  reduced_resolution: 4  # Spatial resolution reduction factor (1D)
+  reduced_resolution_t: 5  # Temporal resolution reduction factor (1D)
+
+# Output settings
+output:
+  results_dir: results
+  save_checkpoints: true
+  save_predictions: true
+  plot_results: false
+
+# GPU settings
+gpu:
+  device_id: 0
+  # Platform auto-detected (rocm/cuda)

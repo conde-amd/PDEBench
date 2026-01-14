@@ -1,0 +1,50 @@
+# 1D Advection - Problem-specific configuration
+
+problem:
+  name: "1D Advection"
+  dimension: "1D"
+  pde_type: "advection"
+  pdebench_config: "config_Adv.yaml"
+
+# Datasets to use (beta values)
+datasets:
+  - filename: "1D_Advection_Sols_beta0.1.hdf5"
+    params: {beta: 0.1}
+  - filename: "1D_Advection_Sols_beta0.4.hdf5"
+    params: {beta: 0.4}
+  - filename: "1D_Advection_Sols_beta1.0.hdf5"
+    params: {beta: 1.0}
+  - filename: "1D_Advection_Sols_beta4.0.hdf5"
+    params: {beta: 4.0}
+
+# Problem-specific hyperparameters (override base.yaml)
+training:
+  epochs: 500
+  batch_size: 50
+  t_train: 200
+  initial_step: 10
+  reduced_resolution: 4
+  reduced_resolution_t: 5
+
+# Model-specific settings
+models:
+  FNO:
+    num_channels: 1
+    modes: 12
+    width: 20
+  Unet:
+    in_channels: 1
+    out_channels: 1
+    ar_mode: true
+    pushforward: true
+    unroll_step: 20
+  PINN:
+    # PINN uses aux_params for beta value
+    enabled: true
+
+# PINN auxiliary parameters (matched to dataset beta values)
+pinn_params:
+  "1D_Advection_Sols_beta0.1.hdf5": [0.1]
+  "1D_Advection_Sols_beta0.4.hdf5": [0.4]
+  "1D_Advection_Sols_beta1.0.hdf5": [1.0]
+  "1D_Advection_Sols_beta4.0.hdf5": [4.0]
