@@ -16,7 +16,7 @@ echo "Target directory: $DATA_DIR"
 echo ""
 
 # Base URL for DaRUS repository
-BASE_URL="https://darus.uni-stuttgart.de/api/access/datafile/:persistentId?persistentId=doi:10.18419/darus-2986"
+BASE_URL="https://darus.uni-stuttgart.de/api/v1/access/datafile/:persistentId?persistentId=doi:10.18419/darus-2986"
 
 # Dataset files and their DOI suffixes
 declare -A DATASETS=(
