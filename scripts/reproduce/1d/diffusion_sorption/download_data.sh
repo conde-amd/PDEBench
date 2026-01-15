@@ -22,7 +22,7 @@ BASE_URL="https://darus.uni-stuttgart.de/api/access/datafile"
 # You can find file IDs by inspecting the download links on the DaRUS page
 # Format: ["filename"]="file_id"
 declare -A DATASETS=(
-    ["1D_diff-sorp_NA_NA.h5"]="133020"
+    ["1D_diff-sorp_NA_NA.hdf5"]="133020"
 )
 
 download_file() {
@@ -64,4 +64,4 @@ echo "1D Diffusion-Sorption Download Complete!"
 echo "========================================"
 echo ""
 echo "Files downloaded to: $DATA_DIR"
-ls -lh "$DATA_DIR"/*.h5 2>/dev/null || echo "No files downloaded yet"
+ls -lh "$DATA_DIR"/*.hdf5 2>/dev/null || echo "No files downloaded yet"
