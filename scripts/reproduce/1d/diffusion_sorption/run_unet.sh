@@ -46,6 +46,7 @@ for dataset in "${DATASETS[@]}"; do
         +args=config_diff-sorp.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='Unet' \
+        ++args.single_file=True \
         ++args.data_path="$DATA_DIR/1D/Diff-Sorp/" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
