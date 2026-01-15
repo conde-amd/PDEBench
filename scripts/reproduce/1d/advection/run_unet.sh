@@ -48,6 +48,7 @@ DATASETS=(
 # Set up environment
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 
 cd "$MODELS_DIR"
 
@@ -63,7 +64,7 @@ for dataset in "${DATASETS[@]}"; do
     mkdir -p "$output_dir"
 
     # Run training
-    python3 train_models_forward.py \
+    python3 -u train_models_forward.py \
         +args=config_Adv.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='Unet' \

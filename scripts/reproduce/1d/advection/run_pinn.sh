@@ -46,6 +46,7 @@ declare -A DATASETS=(
 # Set up environment
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 
 cd "$MODELS_DIR"
 
@@ -64,10 +65,10 @@ for dataset in "${!DATASETS[@]}"; do
     mkdir -p "$output_dir"
 
     # Run training
-    python3 train_models_forward.py \
+    python3 -u train_models_forward.py \
         +args=config_pinn_pde1d.yaml \
         ++args.filename="$dataset" \
-        ++args.data_path="$DATA_DIR/1D/Advection/Train" \
+        ++args.root_path="$DATA_DIR/1D/Advection/Train" \
         ++args.aux_params="$aux_params" \
         2>&1 | tee "$output_dir/training.log"
 
