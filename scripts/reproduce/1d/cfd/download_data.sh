@@ -19,11 +19,15 @@ echo ""
 BASE_URL="https://darus.uni-stuttgart.de/api/access/datafile"
 
 # Dataset files and their file IDs
-# TODO: Replace with correct file IDs from DaRUS repository doi:10.18419/darus-2986
-# These IDs are placeholders and need to be verified
+# File IDs from DaRUS repository doi:10.18419/darus-2986
+# You can find file IDs by inspecting the download links on the DaRUS page
+# Format: ["filename"]="file_id"
 declare -A DATASETS=(
-    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="UNKNOWN_FILE_ID_TRAIN"
-    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Test.hdf5"]="UNKNOWN_FILE_ID_TEST"
+    ["1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Rand_Eta1.e-8_Zeta1.e-8_periodic_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Rand_Eta1.e-8_Zeta1.e-8_trans_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Shock_Eta1.e-8_Zeta1.e-8_trans_Train.hdf5"]="UNKNOWN_ID"
 )
 
 download_file() {
@@ -32,7 +36,7 @@ download_file() {
     local url="${BASE_URL}/${file_id}"
     local filepath="$DATA_DIR/$filename"
 
-    if [ "$file_id" = "UNKNOWN_FILE_ID_TRAIN" ] || [ "$file_id" = "UNKNOWN_FILE_ID_TEST" ]; then
+    if [ "$file_id" = "UNKNOWN_ID" ]; then
         echo "  [ERROR] $filename - File ID not configured"
         echo "          Visit https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/darus-2986"
         echo "          to find the correct file ID"
