@@ -31,7 +31,7 @@ cd "$MODELS_DIR"
 
 # Train on Diffusion-Sorption dataset
 DATASETS=(
-    "1D_diff-sorp_NA_NA.h5"
+    "1D_diff-sorp_NA_NA"
 )
 
 for dataset in "${DATASETS[@]}"; do
