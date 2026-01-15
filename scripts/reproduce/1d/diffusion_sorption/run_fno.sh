@@ -50,6 +50,7 @@ for dataset in "${DATASETS[@]}"; do
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=$BATCH_SIZE \
+        ++args.num_workers=0 \
         2>&1 | tee "$output_dir/training.log"
     echo ""
 done
