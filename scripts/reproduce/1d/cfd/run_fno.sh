@@ -43,7 +43,7 @@ for dataset in "${DATASETS[@]}"; do
     mkdir -p "$output_dir"
 
     python3 -u train_models_forward.py \
-        +args=config_CFD1d.yaml \
+        +args=config_1DCFD.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='FNO' \
         ++args.data_path="$DATA_DIR/1D/CFD" \

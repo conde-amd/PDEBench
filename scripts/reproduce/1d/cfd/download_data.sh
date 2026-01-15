@@ -21,7 +21,7 @@ BASE_URL="https://darus.uni-stuttgart.de/api/access/datafile/:persistentId?persi
 # Dataset files and their DOI suffixes
 declare -A DATASETS=(
     ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="/21"
-    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Test.hdf5"]="/22"
+    # ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Test.hdf5"]="/22"
 )
 
 download_file() {
