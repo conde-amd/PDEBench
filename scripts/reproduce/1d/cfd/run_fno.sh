@@ -31,7 +31,7 @@ cd "$MODELS_DIR"
 
 # Train on CFD Random dataset
 DATASETS=(
-    "1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"
+    "1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"
 )
 
 for dataset in "${DATASETS[@]}"; do

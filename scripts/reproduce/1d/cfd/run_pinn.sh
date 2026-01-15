@@ -23,7 +23,7 @@ echo "Platform: $PLATFORM | GPU: $GPU_ENV=$GPU_ID"
 echo ""
 
 declare -A DATASETS=(
-    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="[0.1, 0.1]"
+    ["1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"]="[0.01, 0.01]"
 )
 
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
@@ -45,6 +45,7 @@ for dataset in "${!DATASETS[@]}"; do
         ++args.filename="$dataset" \
         ++args.root_path="$DATA_DIR/1D/CFD" \
         ++args.aux_params="$aux_params" \
+        ++args.output_ch=3 \
         2>&1 | tee "$output_dir/training.log"
     echo ""
 done
