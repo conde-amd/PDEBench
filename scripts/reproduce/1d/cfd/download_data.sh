@@ -23,11 +23,11 @@ BASE_URL="https://darus.uni-stuttgart.de/api/access/datafile"
 # You can find file IDs by inspecting the download links on the DaRUS page
 # Format: ["filename"]="file_id"
 declare -A DATASETS=(
-    ["1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"]="UNKNOWN_ID"
-    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="UNKNOWN_ID"
-    ["1D_CFD_Rand_Eta1.e-8_Zeta1.e-8_periodic_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Rand_Eta0.01_Zeta0.01_periodic_Train.hdf5"]="164672"
+    ["1D_CFD_Rand_Eta0.1_Zeta0.1_periodic_Train.hdf5"]="164668"
+    ["1D_CFD_Rand_Eta1.e-8_Zeta1.e-8_periodic_Train.hdf5"]="135485"
     ["1D_CFD_Rand_Eta1.e-8_Zeta1.e-8_trans_Train.hdf5"]="133155"
-    ["1D_CFD_Shock_Eta1.e-8_Zeta1.e-8_trans_Train.hdf5"]="UNKNOWN_ID"
+    ["1D_CFD_Shock_Eta1.e-8_Zeta1.e-8_trans_Train.hdf5"]="133156"
 )
 
 download_file() {
