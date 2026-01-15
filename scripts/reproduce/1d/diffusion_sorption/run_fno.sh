@@ -46,7 +46,7 @@ for dataset in "${DATASETS[@]}"; do
         +args=config_diff-sorp.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='FNO' \
-        ++args.data_path="$DATA_DIR/1D/Diff-Sorp" \
+        ++args.data_path="$DATA_DIR/1D/Diff-Sorp/" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=$BATCH_SIZE \
