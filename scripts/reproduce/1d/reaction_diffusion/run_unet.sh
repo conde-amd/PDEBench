@@ -27,6 +27,7 @@ DATASETS=("ReacDiff_Nu0.5_Rho1.0.hdf5" "ReacDiff_Nu0.5_Rho10.0.hdf5" "ReacDiff_N
 
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 cd "$MODELS_DIR"
 
 for dataset in "${DATASETS[@]}"; do
@@ -38,10 +39,11 @@ for dataset in "${DATASETS[@]}"; do
     output_dir="$RESULTS_DIR/1D/ReacDiff/Unet/$param"
     mkdir -p "$output_dir"
 
-    python3 train_models_forward.py \
+    python3 -u train_models_forward.py \
         +args=config_ReacDiff.yaml \
         ++args.filename="$dataset" \
         ++args.model_name='Unet' \
+        ++args.data_path="$DATA_DIR/1D/ReactionDiffusion/Train/" \
         ++args.if_training=True \
         ++args.epochs=$EPOCHS \
         ++args.batch_size=50 \
