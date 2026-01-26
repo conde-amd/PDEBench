@@ -32,19 +32,53 @@ This repository provides dual GPU platform support for maximum compatibility:
 
 ## Quick Start
 
-### Using AMD ROCm (Default)
+### Option 1: CLI Build & Run (Recommended)
+
+Build the container image and launch it from the command line:
+
+```bash
+# Build the Docker image (saves to containers/ as a tar)
+.devcontainer/amd-rocm/build.sh
+
+# Launch the container interactively
+.devcontainer/amd-rocm/spinup.sh
+```
+
+The `build.sh` script will:
+- Build the Docker image from `.devcontainer/amd-rocm/Dockerfile`
+- Save the image as a compressed tar in `containers/` for portability
+- On subsequent runs, load from tar instead of rebuilding (use `--override` to force rebuild)
+
+The `spinup.sh` script will:
+- Auto-load the image from tar if not already in Docker
+- Clean up any previous container with the same name
+- Mount the project root to `/workspace` inside the container
+- Pass through AMD GPU devices (`/dev/kfd`, `/dev/dri`)
+- Set `--shm-size 16G` to avoid PyTorch DataLoader shared memory errors
+
+Once inside the container, apply upstream patches and run training:
+
+```bash
+# Apply patches for upstream PDEBench bugs
+bash /workspace/patches/apply-patches.sh
+
+# Download data for a specific problem
+bash /workspace/scripts/reproduce/1d/advection/download_data.sh
+
+# Run training (e.g., FNO on 1D Advection, 2 epochs for smoke test)
+EPOCHS=2 bash /workspace/scripts/reproduce/1d/advection/run_fno.sh
+```
+
+### Option 2: VS Code Dev Containers
+
 ```bash
 # Open in VS Code with Dev Containers extension
-# Select: .devcontainer/amd-rocm/devcontainer.json
+# Select: .devcontainer/amd-rocm/devcontainer.json   (AMD ROCm)
+# Or:     .devcontainer/nvidia-cuda/devcontainer.json (NVIDIA CUDA)
 ```
 
-### Using NVIDIA CUDA
-```bash
-# Open in VS Code with Dev Containers extension  
-# Select: .devcontainer/nvidia-cuda/devcontainer.json
-```
+### Option 3: Local Installation
 
-### Local Installation
 ```bash
 # Install with ROCm support
 pip install -e . --extra-index-url https://download.pytorch.org/whl/rocm6.2.4
@@ -59,13 +93,23 @@ pip install -e . --extra-index-url https://download.pytorch.org/whl/cu121
 ├── external/pdebench/          # PDEBench submodule
 ├── .devcontainer/
 │   ├── amd-rocm/              # AMD ROCm development environment
+│   │   ├── Dockerfile         #   Container image definition
+│   │   ├── devcontainer.json  #   VS Code Dev Container config
+│   │   ├── build.sh           #   CLI: build image and save to tar
+│   │   └── spinup.sh          #   CLI: launch container interactively
 │   ├── nvidia-cuda/           # NVIDIA CUDA development environment
 │   └── devcontainer.json      # Platform selection guide
-├── pyro/                      # Pyro probabilistic programming
-├── scripts/                   # Build and utility scripts
-├── requirements.txt           # ROCm dependencies
-├── modified_pyproject.toml    # Project configuration with GPU support
-└── CLAUDE.md                  # Development configuration
+├── patches/                   # Upstream PDEBench bug fixes
+│   ├── apply-patches.sh       #   Apply all patches to external/pdebench
+│   ├── unet-device-fix.patch  #   U-Net path and dataset loader fixes
+│   └── pinn-seed-fix.patch    #   PINN seed parameter fix
+├── scripts/reproduce/         # Reproducibility training scripts
+│   ├── 1d/                    #   1D problems (Advection, Burgers, CFD, etc.)
+│   ├── 2d/                    #   2D problems (Darcy Flow, Shallow Water)
+│   └── 3d/                    #   3D problems (CFD/Turbulence)
+├── containers/                # Built Docker image tars (git-ignored)
+├── data/                      # Downloaded datasets (git-ignored)
+└── results/                   # Training results (git-ignored)
 ```
 
 ## Dependencies
@@ -77,67 +121,57 @@ Core scientific computing stack:
 - **Hydra** for configuration management
 - **H5PY, Pandas** for data handling
 
-## Benchmark Execution
+## Reproducibility Scripts
 
-### Docker-based Benchmarking (Recommended)
+Each 1D problem has its own directory under `scripts/reproduce/1d/` with:
+- `download_data.sh` — download datasets from DaRUS
+- `run_fno.sh` — train Fourier Neural Operator
+- `run_unet.sh` — train U-Net
+- `run_pinn.sh` — train Physics-Informed Neural Network
+- `run_all.sh` — run all models sequentially
 
-Build the appropriate Docker image:
+### Running Training
+
+From inside the container:
+
 ```bash
-# For AMD ROCm
-docker build -t pdebench-rocm .devcontainer/amd-rocm/
+# Download data for a problem
+bash scripts/reproduce/1d/burgers/download_data.sh
 
-# For NVIDIA CUDA  
-docker build -t pdebench-cuda .devcontainer/nvidia-cuda/
+# Train a specific model (default 500 epochs)
+bash scripts/reproduce/1d/burgers/run_fno.sh
+
+# Quick smoke test (2 epochs)
+EPOCHS=2 bash scripts/reproduce/1d/burgers/run_fno.sh
+
+# Train all models for a problem
+bash scripts/reproduce/1d/burgers/run_all.sh
 ```
 
-Configure and run benchmarks:
+### Available Problems and Models
+
+| Problem | FNO | U-Net | PINN |
+|---------|-----|-------|------|
+| 1D Advection | x | x | x |
+| 1D Burgers | x | x | x |
+| 1D CFD (Compressible Navier-Stokes) | x | x | x |
+| 1D Diffusion-Sorption | x | x | — |
+| 1D Reaction-Diffusion | x | x | x |
+| 2D Darcy Flow | x | x | — |
+| 2D Shallow Water | x | x | x |
+| 3D CFD | x | x | — |
+
+### Upstream Patches
+
+PDEBench has several bugs that must be patched before training. Apply them with:
+
 ```bash
-# Set basic configuration
-export PDEBENCH_DATADIR=/data/pdebench
-export PDEBENCH_LOGDIR=/data/pdebench/results
-export PDEBENCH_MODEL=fno
-export PDEBENCH_PROBLEM=darcy
-export GPU_PLATFORM=rocm  # or "cuda"
-
-# Run single experiment
-./run_with_docker.sh
-
-# Run multiple experiments
-export NEXP=5
-./run_with_docker.sh
+bash patches/apply-patches.sh
 ```
 
-### Available Models and Problems
-
-**Models:**
-- `fno` - Fourier Neural Operator
-- `unet` - U-Net architecture
-- `pinn` - Physics-Informed Neural Networks
-- `forward` - General forward problem solver
-- `inverse` - General inverse problem solver
-
-**Problems:**
-- `darcy` - Darcy Flow
-- `navier_stokes` - Navier-Stokes equations
-- `burgers` - Burgers equation
-- `shallow_water` - Shallow water equations
-- `wave` - Wave equation
-- `heat` - Heat transfer
-
-### Configuration Examples
-
-View all configuration options:
-```bash
-./scripts/config_examples.sh
-```
-
-## Getting Started
-
-1. **Choose your GPU platform** (AMD ROCm or NVIDIA CUDA)
-2. **Build the Docker image** for your platform
-3. **Configure environment variables** for your benchmark
-4. **Run benchmarks** using `./run_with_docker.sh`
-5. **View results** in the specified log directory
+Patches fix:
+- **unet-device-fix**: U-Net path concatenation bug and missing `UNetDatasetMult` parameters
+- **pinn-seed-fix**: Missing PINN seed parameter in config
 
 ## Links
 
