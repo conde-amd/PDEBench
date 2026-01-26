@@ -1,0 +1,18 @@
+# Data and results (large files, downloaded separately)
+data/
+results/
+
+# Container images
+containers/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+*.swp
+*.swo
