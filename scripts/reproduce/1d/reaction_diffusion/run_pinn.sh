@@ -32,6 +32,7 @@ declare -A DATASETS=(
 
 export PYTHONPATH="$PDEBENCH_DIR:$PYTHONPATH"
 export $GPU_ENV=$GPU_ID
+export PYTHONUNBUFFERED=1
 cd "$MODELS_DIR"
 
 for dataset in "${!DATASETS[@]}"; do
@@ -44,9 +45,10 @@ for dataset in "${!DATASETS[@]}"; do
     output_dir="$RESULTS_DIR/1D/ReacDiff/PINN/$param"
     mkdir -p "$output_dir"
 
-    python3 train_models_forward.py \
+    python3 -u train_models_forward.py \
         +args=config_pinn_pde1d.yaml \
         ++args.filename="$dataset" \
+        ++args.root_path="$DATA_DIR/1D/ReactionDiffusion/Train" \
         ++args.aux_params="$aux_params" \
         ++args.val_time=0.5 \
         2>&1 | tee "$output_dir/training.log"
